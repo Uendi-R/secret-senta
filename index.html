@@ -28,7 +28,7 @@
       --font-serif: "Cormorant Garamond", Georgia, serif;
     }
   </style>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=4">
 
   <!-- GSAP (CDN, ES module) -->
   <script type="importmap">
@@ -56,7 +56,7 @@
   <main class="min-h-dvh">
 
     <!-- 1 · WELCOME -->
-    <section class="screen flex h-dvh justify-center bg-cream p-4" id="screen-welcome" aria-labelledby="welcome-title">
+    <section class="screen flex min-h-dvh justify-center bg-cream p-4" id="screen-welcome" aria-labelledby="welcome-title">
       <div class="frame"><div class="frame-inner" data-fit>
         <svg class="mb-[clamp(10px,3dvh,24px)] aspect-[180/80] h-[clamp(26px,5dvh,42px)] w-auto" data-intro aria-hidden="true"><use href="#holly"/></svg>
         <p class="eyebrow" data-intro>From the North Pole</p>
@@ -76,7 +76,7 @@
     </section>
 
     <!-- 2 · SIGN THE REGISTER -->
-    <section class="screen hidden h-dvh justify-center bg-cream p-4" id="screen-sign" aria-labelledby="sign-title">
+    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-sign" aria-labelledby="sign-title">
       <div class="frame"><div class="frame-inner" data-fit>
         <svg class="mb-[clamp(8px,2.5dvh,20px)] aspect-[180/80] h-[clamp(22px,4dvh,32px)] w-auto" aria-hidden="true"><use href="#holly"/></svg>
         <p class="eyebrow">The Saints' Register</p>
@@ -107,7 +107,7 @@
     </section>
 
     <!-- 3 · THE NICE LIST -->
-    <section class="screen hidden h-dvh justify-center bg-cream p-4" id="screen-list" aria-labelledby="list-title">
+    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-list" aria-labelledby="list-title">
       <div class="frame"><div class="frame-inner" data-fit>
         <p class="eyebrow">Checked twice</p>
         <h1 class="mt-1 font-script text-[clamp(40px,min(16vw,8.5dvh),76px)] font-normal leading-[1.05] text-berry" id="list-title">The Nice List</h1>
@@ -123,9 +123,9 @@
     </section>
 
     <!-- 4 · THE LETTER -->
-    <section class="screen hidden h-dvh items-start justify-center bg-pine bg-[url(assets/green-back.jpg)] bg-cover bg-fixed bg-center p-4"
+    <section class="screen hidden min-h-dvh items-start justify-center bg-pine bg-[url(assets/green-back.jpg)] bg-cover bg-fixed bg-center p-4"
              id="screen-letter" aria-labelledby="letter-greeting">
-      <div class="flex h-full w-full max-w-[440px] flex-col items-center px-1.5 pt-[clamp(8px,4dvh,36px)] pb-[clamp(8px,2.5dvh,20px)]" data-fit>
+      <div class="flex w-full max-w-[440px] flex-col items-center px-1.5 pt-[clamp(8px,4dvh,36px)] pb-[clamp(8px,2.5dvh,20px)]" data-fit>
         <p class="eyebrow ml-[18%] max-w-[12em] self-start text-left leading-relaxed text-gold-light" data-letter>The seal is broken</p>
 
         <article class="relative mt-[clamp(36px,7dvh,56px)] w-full rounded-md bg-cream p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/.6)]" id="letter-card">
@@ -154,6 +154,6 @@
 
   </main>
 
-  <script type="module" src="js/app.js?v=3"></script>
+  <script type="module" src="js/app.js?v=4"></script>
 </body>
 </html>

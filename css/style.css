@@ -6,7 +6,6 @@
   display: flex;
   width: 100%;
   max-width: 440px;
-  height: 100%;
   padding: 11px;
   border: 1.5px solid var(--color-pine);
   border-radius: 8px;
@@ -17,7 +16,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100%;
+  /* fill the screen (16px section padding + 11px frame padding + borders = 57px);
+     grows with its content so text can never spill outside the border */
+  min-height: calc(100vh - 57px);
+  min-height: calc(100dvh - 57px);
   padding: clamp(16px, 5dvh, 44px) 24px clamp(14px, 3dvh, 28px);
   border: 1.5px solid var(--color-gold);
   border-radius: 4px;
@@ -175,8 +177,6 @@
 /* ---------- Letter ---------- */
 .letter-seal .seal > svg { width: 34%; height: 34%; }
 
-/* ---------- Very short viewports (landscape phones): scroll instead of clipping ---------- */
-@media (max-height: 480px) {
-  .screen { height: auto; min-height: 100dvh; }
-  .frame, .frame-inner { height: auto; }
-}
+/* ---------- Fit-to-screen measuring (js/app.js fitScreen): natural content height ---------- */
+.screen.measuring { height: auto !important; min-height: 0 !important; align-items: flex-start !important; }
+.screen.measuring [data-fit] { height: auto !important; min-height: 0 !important; }

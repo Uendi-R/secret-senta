@@ -30,16 +30,21 @@ let currentRecipient = null;
 /* Shrink a screen's content (CSS zoom) until it fits the phone's height, whatever the phone. */
 const MIN_ZOOM = 0.6; // below this it's a landscape/tiny viewport: let it scroll instead
 const fitScreen = (screen) => {
-  for (const box of screen.querySelectorAll("[data-fit]")) {
-    box.style.zoom = "";
-    box.style.height = "";
-    const have = box.clientHeight;
-    const need = box.scrollHeight;
-    if (!have || need <= have + 1) continue;
-    const zoom = Math.max(MIN_ZOOM, have / need);
-    box.style.zoom = zoom;
-    box.style.height = `${have / zoom}px`; // explicit lengths get zoomed, so this fills `have` again
-  }
+  if (!screen || screen.classList.contains("hidden")) return;
+  const box = screen.querySelector("[data-fit]");
+  if (!box) return;
+  box.style.zoom = "";
+  box.style.minHeight = "";
+  // Measure the content at its natural height (see .measuring in style.css).
+  screen.classList.add("measuring");
+  const need = box.offsetHeight;
+  const chrome = screen.offsetHeight - need; // section padding + frame border around the box
+  screen.classList.remove("measuring");
+  const have = window.innerHeight - chrome; // innerHeight = the visible area on iOS Safari
+  if (have <= 0 || need <= have) return; // fits: the CSS min-height fills the screen
+  const zoom = Math.max(MIN_ZOOM, have / need);
+  box.style.zoom = zoom;
+  box.style.minHeight = `${have / zoom}px`; // px lengths get zoomed, so this fills `have` exactly
 };
 const fitVisible = () => {
   for (const screen of el.screens) if (!screen.classList.contains("hidden")) fitScreen(screen);
