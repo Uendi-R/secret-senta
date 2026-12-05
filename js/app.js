@@ -45,6 +45,8 @@ const fitVisible = () => {
   for (const screen of el.screens) if (!screen.classList.contains("hidden")) fitScreen(screen);
 };
 addEventListener("resize", fitVisible);
+addEventListener("load", fitVisible);
+addEventListener("pageshow", fitVisible);
 document.fonts?.ready.then(fitVisible);
 
 const show = (id) => {
@@ -53,6 +55,7 @@ const show = (id) => {
     screen.classList.toggle("flex", screen.id === id);
   }
   fitScreen(document.getElementById(id));
+  requestAnimationFrame(() => fitScreen(document.getElementById(id))); // again once layout/fonts settle
   scrollTo(0, 0);
   el.themeColor.content = id === "screen-letter" ? "#1F4D2B" : "#F5EDDF";
   gsap.fromTo(`#${id}`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "power2.out" });
