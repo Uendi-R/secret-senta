@@ -56,98 +56,98 @@
   <main class="min-h-dvh">
 
     <!-- 1 · WELCOME -->
-    <section class="screen flex min-h-dvh justify-center bg-cream p-4" id="screen-welcome" aria-labelledby="welcome-title">
+    <section class="screen flex h-dvh justify-center bg-cream p-4" id="screen-welcome" aria-labelledby="welcome-title">
       <div class="frame"><div class="frame-inner">
-        <svg class="mb-6 h-[42px] w-[92px]" data-intro aria-hidden="true"><use href="#holly"/></svg>
+        <svg class="mb-[clamp(10px,3dvh,24px)] aspect-[180/80] h-[clamp(26px,5dvh,42px)] w-auto" data-intro aria-hidden="true"><use href="#holly"/></svg>
         <p class="eyebrow" data-intro>From the North Pole</p>
-        <h1 class="mt-1 font-script text-[clamp(64px,20vw,92px)] font-normal leading-[.98] text-berry" id="welcome-title" data-intro>Ho Ho Ho!</h1>
-        <div class="divider my-7" data-intro aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
-        <p class="text-[clamp(25px,7.5vw,32px)] italic leading-snug" data-intro>Are you ready to be<br>Santa this year?</p>
-        <p class="mt-5 max-w-[30ch] text-lg italic leading-relaxed opacity-85" data-intro>
+        <h1 class="mt-1 font-script text-[clamp(44px,min(20vw,11dvh),92px)] font-normal leading-[.98] text-berry" id="welcome-title" data-intro>Ho Ho Ho!</h1>
+        <div class="divider my-[clamp(12px,3.5dvh,28px)]" data-intro aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
+        <p class="text-[clamp(20px,min(7.5vw,4dvh),32px)] italic leading-snug" data-intro>Are you ready to be<br>Santa this year?</p>
+        <p class="mt-[clamp(10px,2.5dvh,20px)] max-w-[30ch] text-[clamp(15px,2.4dvh,18px)] italic leading-relaxed opacity-85" data-intro>
           Six friends, six names, one big secret. The elves will draw a name for you,
           never your own, and no name twice. Buy a gift, keep quiet, and let the
           magic do the rest.
         </p>
         <div class="min-h-6 flex-1"></div>
-        <button class="btn-pill invisible px-[76px] pt-[22px] pb-[26px] font-script text-5xl leading-none"
+        <button class="btn-pill invisible px-[76px] pt-[clamp(12px,2.6dvh,22px)] pb-[clamp(14px,3dvh,26px)] font-script text-[clamp(36px,6dvh,48px)] leading-none"
                 id="btn-yes" type="button">Yes!</button>
-        <p class="mt-6 text-[13px] font-semibold uppercase tracking-[.22em]">6 Santas · 1 Nice List · No peeking</p>
+        <p class="mt-[clamp(12px,3dvh,24px)] text-[13px] font-semibold uppercase tracking-[.22em]">6 Santas · 1 Nice List · No peeking</p>
       </div></div>
     </section>
 
     <!-- 2 · SIGN THE REGISTER -->
-    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-sign" aria-labelledby="sign-title">
+    <section class="screen hidden h-dvh justify-center bg-cream p-4" id="screen-sign" aria-labelledby="sign-title">
       <div class="frame"><div class="frame-inner">
-        <svg class="mb-5 h-8 w-[70px]" aria-hidden="true"><use href="#holly"/></svg>
+        <svg class="mb-[clamp(8px,2.5dvh,20px)] aspect-[180/80] h-[clamp(22px,4dvh,32px)] w-auto" aria-hidden="true"><use href="#holly"/></svg>
         <p class="eyebrow">The Saints' Register</p>
-        <h1 class="mt-1 font-script text-[clamp(54px,16vw,76px)] font-normal leading-[1.05] text-berry" id="sign-title">Which Santa<br>are you?</h1>
-        <p class="mt-4 text-[clamp(19px,5.4vw,23px)] italic leading-snug">Sign your name so the elves<br>know which sleigh is yours.</p>
+        <h1 class="mt-1 font-script text-[clamp(40px,min(16vw,8.5dvh),76px)] font-normal leading-[1.05] text-berry" id="sign-title">Which Santa<br>are you?</h1>
+        <p class="mt-[clamp(8px,2dvh,16px)] text-[clamp(16px,min(5.4vw,3dvh),23px)] italic leading-snug">Sign your name so the elves<br>know which sleigh is yours.</p>
 
-        <form class="mt-9 flex w-full flex-1 flex-col" id="sign-form" novalidate autocomplete="off">
+        <form class="mt-[clamp(14px,4.5dvh,36px)] flex w-full flex-1 flex-col" id="sign-form" novalidate autocomplete="off">
           <label class="self-start text-sm font-bold uppercase tracking-[.28em]" for="name-input">Your name</label>
           <div class="mt-1 flex items-end gap-3">
-            <span class="font-script text-[56px] leading-[1.1] text-berry" aria-hidden="true">Saint</span>
+            <span class="font-script text-[clamp(40px,7dvh,56px)] leading-[1.1] text-berry" aria-hidden="true">Saint</span>
             <input class="w-0 min-w-0 flex-1 rounded-none border-0 border-b-[1.5px] border-pine bg-transparent px-1 pt-1 pb-1.5
-                          font-serif text-[32px] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
+                          font-serif text-[clamp(24px,4dvh,32px)] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
                    id="name-input" name="name" type="text" placeholder="your name"
                    autocapitalize="words" spellcheck="false" aria-describedby="sign-error">
           </div>
-          <label class="mt-8 self-start text-sm font-bold uppercase tracking-[.28em]" for="code-input">Your secret code</label>
+          <label class="mt-[clamp(14px,4dvh,32px)] self-start text-sm font-bold uppercase tracking-[.28em]" for="code-input">Your secret code</label>
           <input class="mt-2 w-full rounded-none border-0 border-b-[1.5px] border-pine bg-transparent px-1 pt-1 pb-1.5
-                        font-serif text-[26px] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
+                        font-serif text-[clamp(20px,3.3dvh,26px)] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
                  id="code-input" name="code" type="text" placeholder="holly-star-sleigh-42"
                  autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="sign-error">
-          <p class="mt-3 min-h-[1.4em] text-lg italic text-berry" id="sign-error" role="alert" aria-live="polite"></p>
+          <p class="mt-[clamp(6px,1.5dvh,12px)] min-h-[1.4em] text-[clamp(15px,2.4dvh,18px)] italic text-berry" id="sign-error" role="alert" aria-live="polite"></p>
           <div class="min-h-6 flex-1"></div>
-          <button class="btn-pill w-full px-4 py-[26px] text-[21px] font-semibold uppercase tracking-[.2em] disabled:cursor-wait disabled:opacity-80"
+          <button class="btn-pill w-full px-4 py-[clamp(14px,3dvh,26px)] text-[clamp(17px,2.7dvh,21px)] font-semibold uppercase tracking-[.2em] disabled:cursor-wait disabled:opacity-80"
                   id="btn-sign" type="submit">Sign the register</button>
-          <p class="mt-5 text-lg italic">Your code came from the head elf.<br>Keep it to yourself.</p>
+          <p class="mt-[clamp(10px,2.5dvh,20px)] text-[clamp(15px,2.4dvh,18px)] italic">Your code came from the head elf.<br>Keep it to yourself.</p>
         </form>
       </div></div>
     </section>
 
     <!-- 3 · THE NICE LIST -->
-    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-list" aria-labelledby="list-title">
+    <section class="screen hidden h-dvh justify-center bg-cream p-4" id="screen-list" aria-labelledby="list-title">
       <div class="frame"><div class="frame-inner">
         <p class="eyebrow">Checked twice</p>
-        <h1 class="mt-1 font-script text-[clamp(54px,16vw,76px)] font-normal leading-[1.05] text-berry" id="list-title">The Nice List</h1>
-        <p class="mt-4 text-[clamp(19px,5.4vw,23px)] italic" id="list-status" aria-live="polite">The elves are shuffling…</p>
+        <h1 class="mt-1 font-script text-[clamp(40px,min(16vw,8.5dvh),76px)] font-normal leading-[1.05] text-berry" id="list-title">The Nice List</h1>
+        <p class="mt-[clamp(8px,2dvh,16px)] text-[clamp(16px,min(5.4vw,3dvh),23px)] italic" id="list-status" aria-live="polite">The elves are shuffling…</p>
 
-        <div class="relative my-auto aspect-[1.6] w-full max-w-[320px] perspective-[1200px]" id="pile"></div>
+        <div class="relative my-auto aspect-[1.6] w-full max-w-[min(320px,52dvh)] perspective-[1200px]" id="pile"></div>
 
         <div class="invisible mt-2" id="yours">
-          <p class="font-sign text-[clamp(40px,12vw,52px)] leading-[1.1] text-berry">This one is yours</p>
-          <p class="text-[19px] italic">Tap the letter to break the seal.</p>
+          <p class="font-sign text-[clamp(32px,min(12vw,6.5dvh),52px)] leading-[1.1] text-berry">This one is yours</p>
+          <p class="text-[clamp(16px,2.5dvh,19px)] italic">Tap the letter to break the seal.</p>
         </div>
       </div></div>
     </section>
 
     <!-- 4 · THE LETTER -->
-    <section class="screen hidden min-h-dvh items-start justify-center bg-pine bg-[url(assets/green-back.jpg)] bg-cover bg-fixed bg-center p-4"
+    <section class="screen hidden h-dvh items-start justify-center bg-pine bg-[url(assets/green-back.jpg)] bg-cover bg-fixed bg-center p-4"
              id="screen-letter" aria-labelledby="letter-greeting">
-      <div class="flex w-full max-w-[440px] flex-col items-center px-1.5 pt-9 pb-5">
+      <div class="flex w-full max-w-[440px] flex-col items-center px-1.5 pt-[clamp(8px,4dvh,36px)] pb-[clamp(8px,2.5dvh,20px)]">
         <p class="eyebrow ml-[18%] max-w-[12em] self-start text-left leading-relaxed text-gold-light" data-letter>The seal is broken</p>
 
-        <article class="relative mt-14 w-full rounded-md bg-cream p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/.6)]" id="letter-card">
-          <div class="letter-seal absolute -top-[60px] left-1/2 z-[2] size-[124px] -ml-[62px] rounded-full bg-pine p-1.5" id="letter-seal" aria-hidden="true">
+        <article class="relative mt-[clamp(36px,7dvh,56px)] w-full rounded-md bg-cream p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/.6)]" id="letter-card">
+          <div class="letter-seal absolute -top-[clamp(36px,7.5dvh,60px)] left-1/2 z-[2] size-[clamp(76px,15dvh,124px)] -ml-[clamp(38px,7.5dvh,62px)] rounded-full bg-pine p-1.5" id="letter-seal" aria-hidden="true">
             <span class="seal"><svg><use href="#star"/></svg></span>
           </div>
-          <div class="rounded-xs border-[1.5px] border-gold px-6 pt-[92px] pb-10 text-center">
-            <h1 class="font-script text-[clamp(38px,11vw,50px)] font-normal leading-tight text-berry" id="letter-greeting" data-letter-line>
+          <div class="rounded-xs border-[1.5px] border-gold px-6 pt-[clamp(48px,11dvh,92px)] pb-[clamp(16px,5dvh,40px)] text-center">
+            <h1 class="font-script text-[clamp(30px,min(11vw,6dvh),50px)] font-normal leading-tight text-berry" id="letter-greeting" data-letter-line>
               Dear Saint <span id="letter-giver"></span>,
             </h1>
-            <p class="mt-6 text-[clamp(21px,6vw,25px)] leading-normal" data-letter-line>We've checked the list twice, just as you asked. This year your sleigh is headed to…</p>
-            <p class="mt-7 font-script text-[clamp(70px,22vw,100px)] leading-[1.05] text-berry wrap-anywhere" id="letter-recipient"></p>
-            <div class="divider my-7" data-letter-line aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
-            <p class="text-[21px] italic" data-letter-line>Keep it secret. Keep it jolly.</p>
-            <p class="mt-3.5 font-sign text-[clamp(38px,11vw,48px)]" data-letter-line>— Your loyal elves</p>
+            <p class="mt-[clamp(8px,3dvh,24px)] text-[clamp(17px,min(6vw,3dvh),25px)] leading-normal" data-letter-line>We've checked the list twice, just as you asked. This year your sleigh is headed to…</p>
+            <p class="mt-[clamp(8px,3.5dvh,28px)] font-script text-[clamp(48px,min(22vw,11dvh),100px)] leading-[1.05] text-berry wrap-anywhere" id="letter-recipient"></p>
+            <div class="divider my-[clamp(10px,3.5dvh,28px)]" data-letter-line aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
+            <p class="text-[clamp(17px,2.6dvh,21px)] italic" data-letter-line>Keep it secret. Keep it jolly.</p>
+            <p class="mt-[clamp(4px,1.5dvh,14px)] font-sign text-[clamp(30px,min(11vw,5.8dvh),48px)]" data-letter-line>— Your loyal elves</p>
           </div>
         </article>
 
-        <p class="mt-14 text-center text-[19px] italic leading-normal text-cream text-shadow-lg" data-letter>
+        <p class="mt-[clamp(14px,5dvh,56px)] text-center text-[clamp(15px,2.4dvh,19px)] italic leading-normal text-cream text-shadow-lg" data-letter>
           Only you can see this letter.<br>Take a screenshot before you close it.
         </p>
-        <button class="mt-4 cursor-pointer border-0 bg-transparent p-2 text-[13px] font-semibold uppercase tracking-[.22em] text-gold-light opacity-80 hover:opacity-100"
+        <button class="mt-[clamp(4px,1.5dvh,16px)] cursor-pointer border-0 bg-transparent p-2 text-[13px] font-semibold uppercase tracking-[.22em] text-gold-light opacity-80 hover:opacity-100"
                 id="btn-close" type="button" data-letter>Close the letter</button>
       </div>
     </section>
