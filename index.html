@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F5EDDF">
+  <title>Secret Santa · The Nice List</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS v4 (CDN). The CDN only reads inline theme config, so just the tokens live here. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    @theme static {
+      --color-cream: #F5EDDF;
+      --color-card: #FAF5EA;
+      --color-berry: #A91E2C;
+      --color-berry-light: #C3343F;
+      --color-pine: #1F4D2B;
+      --color-pine-mid: #2F6B3C;
+      --color-gold: #B08D45;
+      --color-gold-light: #E3C788;
+      --color-sage: #7D8C78;
+      --font-script: "Pinyon Script", cursive;
+      --font-sign: "Great Vibes", cursive;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+    }
+  </style>
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- GSAP (CDN, ES module) -->
+  <script type="importmap">
+    { "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm" } }
+  </script>
+</head>
+<body class="m-0 bg-cream font-serif text-pine antialiased">
+
+  <!-- Reusable drawings -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true">
+    <defs>
+      <symbol id="holly" viewBox="0 0 180 80">
+        <path fill="#1F4D2B" d="M88 38 C70 20 40 8 6 10 C14 16 16 24 12 30 C22 30 28 36 26 44 C36 40 44 44 46 54 C52 46 60 46 66 52 C68 44 76 40 88 38 Z"/>
+        <path fill="#2F6B3C" d="M92 38 C110 20 140 8 174 10 C166 16 164 24 168 30 C158 30 152 36 154 44 C144 40 136 44 134 54 C128 46 120 46 114 52 C112 44 104 40 92 38 Z"/>
+        <circle cx="78" cy="42" r="13" fill="#A91E2C"/>
+        <circle cx="102" cy="42" r="13" fill="#A91E2C"/>
+        <circle cx="90" cy="28" r="13" fill="#C3343F"/>
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 0 C12.9 8 15.8 11.1 24 12 C15.8 12.9 12.9 16 12 24 C11.1 16 8.2 12.9 0 12 C8.2 11.1 11.1 8 12 0 Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main class="min-h-dvh">
+
+    <!-- 1 · WELCOME -->
+    <section class="screen flex min-h-dvh justify-center bg-cream p-4" id="screen-welcome" aria-labelledby="welcome-title">
+      <div class="frame"><div class="frame-inner">
+        <svg class="mb-6 h-[42px] w-[92px]" data-intro aria-hidden="true"><use href="#holly"/></svg>
+        <p class="eyebrow" data-intro>From the North Pole</p>
+        <h1 class="mt-1 font-script text-[clamp(64px,20vw,92px)] font-normal leading-[.98] text-berry" id="welcome-title" data-intro>Ho Ho Ho!</h1>
+        <div class="divider my-7" data-intro aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
+        <p class="text-[clamp(25px,7.5vw,32px)] italic leading-snug" data-intro>Are you ready to be<br>Santa this year?</p>
+        <p class="mt-5 max-w-[30ch] text-lg italic leading-relaxed opacity-85" data-intro>
+          Six friends, six names, one big secret. The elves will draw a name for you,
+          never your own, and no name twice. Buy a gift, keep quiet, and let the
+          magic do the rest.
+        </p>
+        <div class="min-h-6 flex-1"></div>
+        <button class="btn-pill invisible px-[76px] pt-[22px] pb-[26px] font-script text-5xl leading-none"
+                id="btn-yes" type="button">Yes!</button>
+        <p class="mt-6 text-[13px] font-semibold uppercase tracking-[.22em]">6 Santas · 1 Nice List · No peeking</p>
+      </div></div>
+    </section>
+
+    <!-- 2 · SIGN THE REGISTER -->
+    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-sign" aria-labelledby="sign-title">
+      <div class="frame"><div class="frame-inner">
+        <svg class="mb-5 h-8 w-[70px]" aria-hidden="true"><use href="#holly"/></svg>
+        <p class="eyebrow">The Saints' Register</p>
+        <h1 class="mt-1 font-script text-[clamp(54px,16vw,76px)] font-normal leading-[1.05] text-berry" id="sign-title">Which Santa<br>are you?</h1>
+        <p class="mt-4 text-[clamp(19px,5.4vw,23px)] italic leading-snug">Sign your name so the elves<br>know which sleigh is yours.</p>
+
+        <form class="mt-9 flex w-full flex-1 flex-col" id="sign-form" novalidate autocomplete="off">
+          <label class="self-start text-sm font-bold uppercase tracking-[.28em]" for="name-input">Your name</label>
+          <div class="mt-1 flex items-end gap-3">
+            <span class="font-script text-[56px] leading-[1.1] text-berry" aria-hidden="true">Saint</span>
+            <input class="w-0 min-w-0 flex-1 rounded-none border-0 border-b-[1.5px] border-pine bg-transparent px-1 pt-1 pb-1.5
+                          font-serif text-[32px] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
+                   id="name-input" name="name" type="text" placeholder="your name"
+                   autocapitalize="words" spellcheck="false" aria-describedby="sign-error">
+          </div>
+          <label class="mt-8 self-start text-sm font-bold uppercase tracking-[.28em]" for="code-input">Your secret code</label>
+          <input class="mt-2 w-full rounded-none border-0 border-b-[1.5px] border-pine bg-transparent px-1 pt-1 pb-1.5
+                        font-serif text-[26px] italic text-pine outline-none transition-colors placeholder:text-sage focus:border-berry"
+                 id="code-input" name="code" type="text" placeholder="holly-star-sleigh-42"
+                 autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-describedby="sign-error">
+          <p class="mt-3 min-h-[1.4em] text-lg italic text-berry" id="sign-error" role="alert" aria-live="polite"></p>
+          <div class="min-h-6 flex-1"></div>
+          <button class="btn-pill w-full px-4 py-[26px] text-[21px] font-semibold uppercase tracking-[.2em] disabled:cursor-wait disabled:opacity-80"
+                  id="btn-sign" type="submit">Sign the register</button>
+          <p class="mt-5 text-lg italic">Your code came from the head elf.<br>Keep it to yourself.</p>
+        </form>
+      </div></div>
+    </section>
+
+    <!-- 3 · THE NICE LIST -->
+    <section class="screen hidden min-h-dvh justify-center bg-cream p-4" id="screen-list" aria-labelledby="list-title">
+      <div class="frame"><div class="frame-inner">
+        <p class="eyebrow">Checked twice</p>
+        <h1 class="mt-1 font-script text-[clamp(54px,16vw,76px)] font-normal leading-[1.05] text-berry" id="list-title">The Nice List</h1>
+        <p class="mt-4 text-[clamp(19px,5.4vw,23px)] italic" id="list-status" aria-live="polite">The elves are shuffling…</p>
+
+        <div class="relative my-auto aspect-[1.6] w-full max-w-[320px] perspective-[1200px]" id="pile"></div>
+
+        <div class="invisible mt-2" id="yours">
+          <p class="font-sign text-[clamp(40px,12vw,52px)] leading-[1.1] text-berry">This one is yours</p>
+          <p class="text-[19px] italic">Tap the letter to break the seal.</p>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 4 · THE LETTER -->
+    <section class="screen hidden min-h-dvh items-start justify-center bg-pine bg-[url(assets/green-back.jpg)] bg-cover bg-fixed bg-center p-4"
+             id="screen-letter" aria-labelledby="letter-greeting">
+      <div class="flex w-full max-w-[440px] flex-col items-center px-1.5 pt-9 pb-5">
+        <p class="eyebrow ml-[18%] max-w-[12em] self-start text-left leading-relaxed text-gold-light" data-letter>The seal is broken</p>
+
+        <article class="relative mt-14 w-full rounded-md bg-cream p-3 shadow-[0_30px_60px_-20px_rgb(0_0_0/.6)]" id="letter-card">
+          <div class="letter-seal absolute -top-[60px] left-1/2 z-[2] size-[124px] -ml-[62px] rounded-full bg-pine p-1.5" id="letter-seal" aria-hidden="true">
+            <span class="seal"><svg><use href="#star"/></svg></span>
+          </div>
+          <div class="rounded-xs border-[1.5px] border-gold px-6 pt-[92px] pb-10 text-center">
+            <h1 class="font-script text-[clamp(38px,11vw,50px)] font-normal leading-tight text-berry" id="letter-greeting" data-letter-line>
+              Dear Saint <span id="letter-giver"></span>,
+            </h1>
+            <p class="mt-6 text-[clamp(21px,6vw,25px)] leading-normal" data-letter-line>We've checked the list twice, just as you asked. This year your sleigh is headed to…</p>
+            <p class="mt-7 font-script text-[clamp(70px,22vw,100px)] leading-[1.05] text-berry wrap-anywhere" id="letter-recipient"></p>
+            <div class="divider my-7" data-letter-line aria-hidden="true"><span></span><svg><use href="#star"/></svg><span></span></div>
+            <p class="text-[21px] italic" data-letter-line>Keep it secret. Keep it jolly.</p>
+            <p class="mt-3.5 font-sign text-[clamp(38px,11vw,48px)]" data-letter-line>— Your loyal elves</p>
+          </div>
+        </article>
+
+        <p class="mt-14 text-center text-[19px] italic leading-normal text-cream text-shadow-lg" data-letter>
+          Only you can see this letter.<br>Take a screenshot before you close it.
+        </p>
+        <button class="mt-4 cursor-pointer border-0 bg-transparent p-2 text-[13px] font-semibold uppercase tracking-[.22em] text-gold-light opacity-80 hover:opacity-100"
+                id="btn-close" type="button" data-letter>Close the letter</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

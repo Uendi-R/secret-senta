@@ -1,0 +1,175 @@
+/* Custom components. Colors and fonts come from the Tailwind @theme in index.html
+   (Tailwind exposes them as --color-* / --font-* variables). Animations: js/app.js (GSAP). */
+
+/* ---------- Frame (double border from the inspo) ---------- */
+.frame {
+  display: flex;
+  width: 100%;
+  max-width: 440px;
+  padding: 11px;
+  border: 1.5px solid var(--color-pine);
+  border-radius: 8px;
+}
+.frame-inner {
+  flex: 1;
+  min-width: 0; /* let the content shrink instead of pushing past the outer frame */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: calc(100dvh - 57px);
+  padding: 44px 24px 28px;
+  border: 1.5px solid var(--color-gold);
+  border-radius: 4px;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.divider > span { display: block; width: 64px; height: 1.5px; background: var(--color-gold); }
+.divider > svg  { width: 15px; height: 15px; fill: var(--color-gold); }
+
+/* ---------- Red pill button with gold keyline ---------- */
+.btn-pill {
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-berry);
+  color: var(--color-cream);
+  cursor: pointer;
+  box-shadow:
+    inset 0 0 0 5px var(--color-berry),
+    inset 0 0 0 7px var(--color-gold-light),
+    0 14px 28px -8px rgb(169 30 44 / .38);
+  transition: background-color .2s;
+}
+.btn-pill:hover { background: #9A1A27; }
+.btn-pill:focus-visible { outline: 2px solid var(--color-pine); outline-offset: 4px; }
+
+/* ---------- Wax seal ---------- */
+.seal {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    var(--seal, var(--color-berry)) 0 60%,
+    var(--seal-ring, var(--color-berry-light)) 62% 100%);
+  box-shadow: 0 3px 8px rgb(0 0 0 / .25);
+}
+.seal > svg { width: 42%; height: 42%; fill: var(--star, var(--color-gold-light)); }
+
+/* ---------- Envelopes ---------- */
+.envelope {
+  --paper: var(--color-card);
+  --flap: #EFE3C8;
+  --edge: var(--color-gold-light);
+  --line: var(--color-pine);
+  --fold: var(--color-gold);
+  --ink: var(--color-berry);
+  --ink-2: var(--color-pine);
+
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 6px solid var(--edge);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: 0 18px 34px -14px rgb(31 77 43 / .45);
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+.envelope::after { /* thin inner keyline */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  pointer-events: none;
+}
+.envelope.chosen { pointer-events: auto; cursor: pointer; }
+.envelope.chosen:focus-visible { outline: 2px solid var(--color-berry); outline-offset: 6px; }
+
+.env-folds,
+.env-flap > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.env-folds path {
+  fill: none;
+  stroke: var(--fold);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.env-flap { position: absolute; inset: 0; z-index: 2; transform-origin: top center; }
+.env-flap path {
+  fill: var(--flap);
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+.env-seal {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  z-index: 3;
+  width: 17%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+.env-label {
+  position: absolute;
+  left: 9%;
+  bottom: 9%;
+  z-index: 1;
+  font-family: var(--font-script);
+  font-size: clamp(22px, 7vw, 30px);
+  color: var(--ink);
+}
+.env-no {
+  position: absolute;
+  right: 8%;
+  bottom: 12%;
+  z-index: 1;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .3em;
+  color: var(--ink-2);
+}
+
+/* Six envelope designs (env--1 is the classic cream default) */
+.env--2 { /* royal red & gold */
+  --paper: #A91E2C; --flap: #921826; --edge: #D9B46A; --line: #E3C788; --fold: #D9B46A;
+  --seal: #D9B46A; --seal-ring: #EBD195; --star: #A91E2C; --ink: #F5EDDF; --ink-2: #E3C788;
+}
+.env--3 { /* forest green */
+  --paper: #2A5E37; --flap: #1F4D2B; --edge: #E3C788; --line: #F5EDDF; --fold: #B08D45;
+  --ink: #F5EDDF; --ink-2: #E3C788;
+}
+.env--4 { /* airmail stripes */
+  border: 7px solid transparent;
+  border-image: repeating-linear-gradient(45deg,
+    #A91E2C 0 9px, #FAF5EA 9px 15px, #1F4D2B 15px 24px, #FAF5EA 24px 30px) 7;
+  --flap: #F3E9D6; --line: #B08D45;
+}
+.env--5 { /* gold kraft, green seal */
+  --paper: #E6CF9B; --flap: #D8BC7E; --edge: #1F4D2B; --line: #1F4D2B; --fold: #8A6A2C;
+  --seal: #1F4D2B; --seal-ring: #2F6B3C; --star: #E3C788; --ink: #1F4D2B; --ink-2: #A91E2C;
+}
+.env--6 { /* candy-cane pinstripes */
+  --paper: repeating-linear-gradient(-45deg, #FBF6EC 0 12px, #F3DCD7 12px 14px);
+  --flap: #F8EFE2; --edge: #A91E2C; --line: #A91E2C; --fold: #C3343F;
+  --seal: #1F4D2B; --seal-ring: #2F6B3C; --ink-2: #A91E2C;
+}
+
+/* ---------- Letter ---------- */
+.letter-seal .seal > svg { width: 34%; height: 34%; }
