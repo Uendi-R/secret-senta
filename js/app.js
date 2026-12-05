@@ -27,11 +27,32 @@ const el = {
 let currentGiver = null;
 let currentRecipient = null;
 
+/* Shrink a screen's content (CSS zoom) until it fits the phone's height, whatever the phone. */
+const MIN_ZOOM = 0.6; // below this it's a landscape/tiny viewport: let it scroll instead
+const fitScreen = (screen) => {
+  for (const box of screen.querySelectorAll("[data-fit]")) {
+    box.style.zoom = "";
+    box.style.height = "";
+    const have = box.clientHeight;
+    const need = box.scrollHeight;
+    if (!have || need <= have + 1) continue;
+    const zoom = Math.max(MIN_ZOOM, have / need);
+    box.style.zoom = zoom;
+    box.style.height = `${have / zoom}px`; // explicit lengths get zoomed, so this fills `have` again
+  }
+};
+const fitVisible = () => {
+  for (const screen of el.screens) if (!screen.classList.contains("hidden")) fitScreen(screen);
+};
+addEventListener("resize", fitVisible);
+document.fonts?.ready.then(fitVisible);
+
 const show = (id) => {
   for (const screen of el.screens) {
     screen.classList.toggle("hidden", screen.id !== id);
     screen.classList.toggle("flex", screen.id === id);
   }
+  fitScreen(document.getElementById(id));
   scrollTo(0, 0);
   el.themeColor.content = id === "screen-letter" ? "#1F4D2B" : "#F5EDDF";
   gsap.fromTo(`#${id}`, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.6, ease: "power2.out" });
